@@ -39,7 +39,38 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapv(int x, int y) {
+    int temp = x;
+    x = y;
+    y = temp;
+    printf("Inside swapv (call by value): x = %d, y = %d\n", x, y);
+}
+
+void swapr(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+    printf("Inside swapr (call by reference): *x = %d, *y = %d\n", *x, *y);
+}
+
+int main() {
+    int a = 10, b = 20;
+
+    printf("Before swapv: a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After swapv:  a = %d, b = %d\n\n", a, b);
+
+    printf("Before swapr: a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After swapr:  a = %d, b = %d\n", a, b);
+
+    return 0;
+}
 # Output:
+<img width="385" height="282" alt="image" src="https://github.com/user-attachments/assets/111201e8-2643-4fb2-bb5d-e1d6fea1d5b6" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +108,25 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibo(int x) {
+    if (x == 0) return 0;
+    if (x == 1) return 1;
+    return fibo(x - 1) + fibo(x - 2);
+}
+
+int main() {
+    int n, i;
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) printf("%d ", fibo(i));
+    printf("\n");
+    return 0;
+}
 # Output:
+<img width="416" height="55" alt="image" src="https://github.com/user-attachments/assets/974f5ac8-8cb9-4c6b-bdca-ece7ad0fb107" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +168,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit) return;
+    if (cur == limit) printf("%d", cur);
+    else {
+        printf("%d, ", cur);
+        printEvenOdd(cur + 2, limit);
+    }
+}
+
+int main() {
+    int lowerLimit, upperLimit;
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+    return 0;
+}
 # Output:
+<img width="401" height="38" alt="image" src="https://github.com/user-attachments/assets/fc9d3133-bb1d-4bc1-85cc-ffecb1079e40" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +233,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, i, sum = 0;
+    int *ptr;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+    if (ptr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    printf("Sum = %d\n", sum);
+    free(ptr);
+    return 0;
+}
 # Output:
+<img width="401" height="67" alt="image" src="https://github.com/user-attachments/assets/6773fd60-e8cd-4d48-9265-5f0ef9f574f6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +300,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void displayArray(int *arr, int size) {
+    int i;
+    printf("Array elements: ");
+    for (i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+}
+
+int main() {
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    displayArray(arr, 5);
+    return 0;
+}
 # Output:
+<img width="451" height="62" alt="image" src="https://github.com/user-attachments/assets/b0a944ba-064a-4561-9f1a-a1d0a944db0e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
